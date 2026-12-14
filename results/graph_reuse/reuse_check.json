@@ -1,0 +1,57 @@
+{
+ "note": "MoE + MTP n=3, LLAMA_GRAPH_REUSE_DISABLE=0 vs 1, 4 prompts, one pass",
+ "runs": {
+  "n3_reuse_on": [
+   {
+    "prompt": "coding#0",
+    "tps": 70.7,
+    "accepted": 284,
+    "drafted": 402
+   },
+   {
+    "prompt": "coding#1",
+    "tps": 72.2,
+    "accepted": 359,
+    "drafted": 453
+   },
+   {
+    "prompt": "writing#0",
+    "tps": 76.4,
+    "accepted": 371,
+    "drafted": 417
+   },
+   {
+    "prompt": "writing#1",
+    "tps": 47.9,
+    "accepted": 53,
+    "drafted": 135
+   }
+  ],
+  "n3_reuse_off": [
+   {
+    "prompt": "coding#0",
+    "tps": 60.6,
+    "accepted": 284,
+    "drafted": 402
+   },
+   {
+    "prompt": "coding#1",
+    "tps": 57.7,
+    "accepted": 359,
+    "drafted": 453
+   },
+   {
+    "prompt": "writing#0",
+    "tps": 63.7,
+    "accepted": 371,
+    "drafted": 417
+   },
+   {
+    "prompt": "writing#1",
+    "tps": 39.2,
+    "accepted": 53,
+    "drafted": 135
+   }
+  ]
+ }
+}

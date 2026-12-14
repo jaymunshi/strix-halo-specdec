@@ -1,0 +1,172 @@
+{
+ "name": "dflash_n3_table_2",
+ "args": [
+  "-md",
+  "dflash-Qwen3.8-27B-Q8_0.gguf",
+  "--spec-type",
+  "draft-dflash",
+  "--spec-draft-n-max",
+  "3",
+  "--spec-draft-p-min",
+  "0"
+ ],
+ "load_s": 6.6,
+ "rows": [
+  {
+   "pred_n": 159,
+   "pred_tps": 32.564622741937114,
+   "draft_n": 123,
+   "draft_acc": 117,
+   "text_sha256": "ac155e63b82602636bfc627e31aee5638583f4cfd798b13880c3c8d77cd60d25",
+   "cat": "coding",
+   "i": 0
+  },
+  {
+   "pred_n": 512,
+   "pred_tps": 31.08612297828418,
+   "draft_n": 390,
+   "draft_acc": 381,
+   "text_sha256": "085c6ff781a486e5f98e2a81894680073ff2060cba4a0b2ab19b7e7a39999cb7",
+   "cat": "coding",
+   "i": 1
+  },
+  {
+   "pred_n": 327,
+   "pred_tps": 28.90910772571074,
+   "draft_n": 267,
+   "draft_acc": 238,
+   "text_sha256": "a4eb23dadcd96adeddd2a0b321561cfe95d0cb8a72887e876b6ecfb949e61c67",
+   "cat": "coding",
+   "i": 2
+  },
+  {
+   "pred_n": 209,
+   "pred_tps": 31.30288946739037,
+   "draft_n": 159,
+   "draft_acc": 156,
+   "text_sha256": "e6fc6eeb9a4ef7e39c565c3effefb132b40f287fa63a2e346218638ecc80fa29",
+   "cat": "coding",
+   "i": 3
+  },
+  {
+   "pred_n": 171,
+   "pred_tps": 27.951060652321853,
+   "draft_n": 144,
+   "draft_acc": 122,
+   "text_sha256": "6251e74494f9431f1d73f0f18ce9442b931123d0a9e1864efa7cae94d19ca6c7",
+   "cat": "coding",
+   "i": 4
+  },
+  {
+   "pred_n": 512,
+   "pred_tps": 30.087895515985032,
+   "draft_n": 405,
+   "draft_acc": 376,
+   "text_sha256": "d21bc91c84df7630997d340e82c41875619fe4f4eaddcd44b611f3e04064f557",
+   "cat": "coding",
+   "i": 5
+  },
+  {
+   "pred_n": 237,
+   "pred_tps": 29.077926625548507,
+   "draft_n": 192,
+   "draft_acc": 172,
+   "text_sha256": "e74e4964bc32e67aa1c4cd25d76dc436f4debdc2bd2f73571aa68fcb35fafef1",
+   "cat": "coding",
+   "i": 6
+  },
+  {
+   "pred_n": 395,
+   "pred_tps": 30.35797445430385,
+   "draft_n": 297,
+   "draft_acc": 295,
+   "text_sha256": "817143ee1750bcf85fda3653899e7e47fd1a1d652b1cea315a9e28ce0ac082eb",
+   "cat": "coding",
+   "i": 7
+  },
+  {
+   "pred_n": 512,
+   "pred_tps": 23.551671306791448,
+   "draft_n": 473,
+   "draft_acc": 353,
+   "text_sha256": "86784bdd7c682405f0715cfda7da1d858b14173636860f765d117807b2fc01ca",
+   "cat": "writing",
+   "i": 0
+  },
+  {
+   "pred_n": 104,
+   "pred_tps": 20.036945793642023,
+   "draft_n": 111,
+   "draft_acc": 66,
+   "text_sha256": "ec582cb398eaf4926b3d175093efdd810681e29673de82749bf278fff59fad6e",
+   "cat": "writing",
+   "i": 1
+  },
+  {
+   "pred_n": 512,
+   "pred_tps": 16.593850189226718,
+   "draft_n": 673,
+   "draft_acc": 286,
+   "text_sha256": "5c531e74716a5406c30fdbc881ce42744bc50709f64a0517ac3f282a3d82e07d",
+   "cat": "writing",
+   "i": 2
+  },
+  {
+   "pred_n": 512,
+   "pred_tps": 21.927090920832686,
+   "draft_n": 506,
+   "draft_acc": 342,
+   "text_sha256": "4ed08af0f3d25607ccf02b0998d3b8553e093f6f4ae7fa5eac39086bc224348a",
+   "cat": "writing",
+   "i": 3
+  },
+  {
+   "pred_n": 512,
+   "pred_tps": 18.658429012856644,
+   "draft_n": 589,
+   "draft_acc": 313,
+   "text_sha256": "3fac1d2c75cdb95c80eecdee04b8dca440891f6cfe5833e1d953d28dd6e398b3",
+   "cat": "writing",
+   "i": 4
+  },
+  {
+   "pred_n": 512,
+   "pred_tps": 21.83539717006416,
+   "draft_n": 504,
+   "draft_acc": 342,
+   "text_sha256": "a5196f64aaa881db7787de36504a8637661baa1923048e1fec27d10676491d6f",
+   "cat": "writing",
+   "i": 5
+  },
+  {
+   "pred_n": 512,
+   "pred_tps": 20.300957120604412,
+   "draft_n": 540,
+   "draft_acc": 330,
+   "text_sha256": "ad1caa4c90d1fcc3ce6cdf9086f6d617d352dbca140af31d8b2cccbb230bda17",
+   "cat": "writing",
+   "i": 6
+  },
+  {
+   "pred_n": 512,
+   "pred_tps": 19.089342718814766,
+   "draft_n": 570,
+   "draft_acc": 319,
+   "text_sha256": "41e6ef8da92a1ad2593c7d1db0e319875bf94b52aeaf21453911e1242b723d19",
+   "cat": "writing",
+   "i": 7
+  }
+ ],
+ "summary": {
+  "coding": {
+   "median_tps": 30.22,
+   "accept": 0.939
+  },
+  "writing": {
+   "median_tps": 20.17,
+   "accept": 0.593
+  }
+ },
+ "server": "llama-server.exe",
+ "table_env": "0,0,0,0,1,1,2,2"
+}

@@ -1,0 +1,130 @@
+{
+ "ADD": {
+  "count": 175,
+  "total_us": 674.28
+ },
+ "CONCAT": {
+  "count": 48,
+  "total_us": 456.41
+ },
+ "CONT": {
+  "count": 16,
+  "total_us": 206.91
+ },
+ "CPY": {
+  "count": 96,
+  "total_us": 718.84
+ },
+ "FLASH_ATTN_EXT dst(256,24,5,1),  q(256,5,24,1),  k(256,768,4,1),  v(256,768,4,1),  m(768,5,1,1)": {
+  "count": 16,
+  "total_us": 1856.08
+ },
+ "GATED_DELTA_NET": {
+  "count": 48,
+  "total_us": 1486.08
+ },
+ "GET_ROWS": {
+  "count": 2,
+  "total_us": 4.56
+ },
+ "GLU": {
+  "count": 64,
+  "total_us": 370.92
+ },
+ "MUL": {
+  "count": 48,
+  "total_us": 178.16
+ },
+ "MUL_MAT_ADD MUL_MAT_VEC q4_K m=5120 n=1 k=17408": {
+  "count": 1,
+  "total_us": 237.96
+ },
+ "MUL_MAT_VEC q4_K m=17408 n=1 k=5120": {
+  "count": 2,
+  "total_us": 450.32
+ },
+ "MUL_MAT_VEC q4_K m=17408 n=5 k=5120": {
+  "count": 126,
+  "total_us": 45958.8
+ },
+ "MUL_MAT_VEC q4_K m=5120 n=5 k=17408": {
+  "count": 63,
+  "total_us": 24147.7
+ },
+ "MUL_MAT_VEC q8_0 m=1024 n=5 k=5120": {
+  "count": 32,
+  "total_us": 1278.88
+ },
+ "MUL_MAT_VEC q8_0 m=12288 n=5 k=5120": {
+  "count": 16,
+  "total_us": 6240.2
+ },
+ "MUL_MAT_VEC q8_0 m=16384 n=5 k=5120": {
+  "count": 48,
+  "total_us": 24301.3
+ },
+ "MUL_MAT_VEC q8_0 m=248320 n=1 k=5120": {
+  "count": 1,
+  "total_us": 5839.84
+ },
+ "MUL_MAT_VEC q8_0 m=5120 n=5 k=6144": {
+  "count": 64,
+  "total_us": 13523.1
+ },
+ "MUL_MAT_VEC q8_0 m=96 n=5 k=5120": {
+  "count": 48,
+  "total_us": 993.36
+ },
+ "RMS_NORM(128,16,5,1)": {
+  "count": 96,
+  "total_us": 319.68
+ },
+ "RMS_NORM_MUL RMS_NORM(128,48,5,1)": {
+  "count": 48,
+  "total_us": 291.16
+ },
+ "RMS_NORM_MUL RMS_NORM(5120,1,1,1)": {
+  "count": 2,
+  "total_us": 13.2
+ },
+ "RMS_NORM_MUL RMS_NORM(5120,5,1,1)": {
+  "count": 127,
+  "total_us": 1298.49
+ },
+ "RMS_NORM_MUL_ROPE RMS_NORM(256,24,5,1)": {
+  "count": 16,
+  "total_us": 177.36
+ },
+ "RMS_NORM_MUL_ROPE_VIEW_SET_ROWS RMS_NORM(256,4,5,1)": {
+  "count": 16,
+  "total_us": 77.56
+ },
+ "SCALE": {
+  "count": 96,
+  "total_us": 632.6
+ },
+ "SET_ROWS": {
+  "count": 16,
+  "total_us": 44.76
+ },
+ "SIGMOID": {
+  "count": 48,
+  "total_us": 99.84
+ },
+ "SIGMOID_MUL SIGMOID": {
+  "count": 16,
+  "total_us": 56.32
+ },
+ "SILU": {
+  "count": 48,
+  "total_us": 122.28
+ },
+ "SOFTPLUS_MUL SOFTPLUS": {
+  "count": 48,
+  "total_us": 189.36
+ },
+ "SSM_CONV_SILU SSM_CONV": {
+  "count": 48,
+  "total_us": 167.92
+ }
+}

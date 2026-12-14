@@ -1,0 +1,43 @@
+# Rows-table experiment for the Vulkan MMVQ 4-row rule, as a diff against llama.cpp b13171 (88405c1).
+# Adds GGML_VK_P2_WIDE_ROWS: one value = rows for 5+ columns; a comma list = rows per column count (index 0 = 1 column).
+# Example used in the results: GGML_VK_P2_WIDE_ROWS=0,0,0,0,1,1,2,2 (0 = leave the stock choice).
+# Experiment only, not an upstream proposal. Apply with: git apply rows_table_b13171.diff
+
+diff --git a/ggml/src/ggml-vulkan/ggml-vulkan.cpp b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
+index c96af263a..ffa0774ea 100644
+--- a/ggml/src/ggml-vulkan/ggml-vulkan.cpp
++++ b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
+@@ -3751,12 +3751,32 @@ void ggml_vk_load_shaders(vk_device& device, vk_pipeline requested) {
+                 };
+ 
+                 const bool use_four_rows = is_rdna3_or_4 && i >= 4;
++                // P2 experiment only: GGML_VK_P2_WIDE_ROWS=<n> sets the MMVQ rows for 5+ columns. Not for upstream.
++                const char * p2_wide_rows = getenv("GGML_VK_P2_WIDE_ROWS");
+                 const bool rdna4_amd_prop = device->architecture == AMD_RDNA4 && device->driver_id == vk::DriverId::eAmdProprietary;
+                 for (const auto & shader : shaders) {
+                     // Four rows can be slower for these quants on the AMD proprietary driver.
+                     const bool use_default_rows = rdna4_amd_prop &&
+                         (shader.type == GGML_TYPE_Q3_K || shader.type == GGML_TYPE_Q5_K || shader.type == GGML_TYPE_IQ4_XS);
+-                    const uint32_t rows = use_four_rows && !use_default_rows ? 4u : shader.default_rows;
++                    uint32_t rows = use_four_rows && !use_default_rows ? 4u : shader.default_rows;
++                    if (p2_wide_rows != nullptr) {
++                        // a single value applies to 5+ columns; a comma list gives one value per column count
++                        std::string list(p2_wide_rows);
++                        if (list.find(',') == std::string::npos) {
++                            if (i >= 4) {
++                                rows = (uint32_t) std::max(1, atoi(list.c_str()));
++                            }
++                        } else {
++                            size_t pos = 0;
++                            for (uint32_t c = 0; c < i && pos != std::string::npos; ++c) {
++                                pos = list.find(',', pos);
++                                pos = pos == std::string::npos ? pos : pos + 1;
++                            }
++                            if (pos != std::string::npos && atoi(list.c_str() + pos) > 0) {
++                                rows = (uint32_t) atoi(list.c_str() + pos);
++                            }
++                        }
++                    }
+ 
+                     ggml_vk_create_pipeline(device, device->pipeline_dequant_mul_mat_vec_q8_1_f32[w][shader.type][i],
+                                             shader.name, shader.spv_size, shader.spv_data, "main", mul_mat_vec_num_bindings,

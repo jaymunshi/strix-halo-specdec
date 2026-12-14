@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+*.gguf
+*.out
+*.err
+*.log
+tools/
+models/
+STOP
+prompts.json
+problems.jsonl
+*.jsonl

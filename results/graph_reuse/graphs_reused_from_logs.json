@@ -1,0 +1,13 @@
+{
+ "note": "last 'graphs reused' counter in each llama-server log (cumulative over the 16 prompts + warmup)",
+ "counts": {
+  "pr27/base_n3": 1943,
+  "pr27/base_pmin09": 792,
+  "pr27/pr_n3": 1955,
+  "pr27/pr_pmin09": 2034,
+  "prport/base_n3": 2539,
+  "prport/base_pmin09": 916,
+  "prport/pr_n3": 2553,
+  "prport/pr_pmin09": 2630
+ }
+}
