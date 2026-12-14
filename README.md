@@ -70,6 +70,8 @@ You need: Windows with MSVC, CMake and Ninja, the Vulkan SDK, Python 3.12 with `
 1. **Models.** Put the GGUFs under `$P2_MODELS` (see `bench/paths.py`):
    - `qwen3.8-27b/Qwen3.8-27B-Q4_K_M.gguf`, `qwen3.8-27b/mtp-Qwen3.8-27B-Q8_0.gguf`, `qwen3.8-27b/dflash-Qwen3.8-27B-Q8_0.gguf`
    - `qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M.gguf` (or set `P2_MOE_GGUF`), `qwen4-35b-a3b/mtp-Qwen4-35B-A3B-Q8_0.gguf`
+
+   Sources: all three 27B files are from https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF, and the MoE MTP head is from https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF. The MoE target we measured was a Q4_K_M from another local copy, not the ggml-org file; the ggml-org Q4_K_M (3 shards) should behave the same, but our numbers were not measured with it.
 2. **Builds.** Put each build in its own folder under `$P2_TOOLS`. See `build/README.md`:
    - `llama.cpp-b13171`: the release b13171 Windows Vulkan binaries.
    - `llama.cpp-b13171-p2vk`: a copy of the release with `ggml-vulkan.dll` rebuilt from b13171 + `patches/rows_table_b13171.diff`.
