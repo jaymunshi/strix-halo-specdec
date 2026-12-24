@@ -49,14 +49,16 @@ Every number above has a file in `results/`.
 
 ## RTX 3090 (CUDA)
 
-Desktop RTX 3090 24 GB, i9-13900KF, 32 GB RAM, Windows 11, Qwen4-35B-A3B, same 16 prompts and settings as above. Details and files: [`results/rtx3090_cuda/`](results/rtx3090_cuda/README.md).
+Desktop RTX 3090 24 GB, i9-13900KF, 32 GB RAM, Windows 11, Qwen4-35B-A3B, same 16 prompts and settings as above (output capped at 512 tokens; replies run 102-512 tokens and differ between engines). One pass per config. Details and files: [`results/rtx3090_cuda/`](results/rtx3090_cuda/README.md).
 
 Same prompts through both engines' servers, timed by one script (`bench/xbench.py`):
 
 | Engine | Code tok/s | Writing tok/s |
 |---|---:|---:|
-| llama.cpp b13678 release, Q4_K_M + MTP Q4_0 head n=3 | 201.7 | 142.5 |
+| llama.cpp b13678 release, Q4_K_M + MTP Q4_0 head n=3 (best combined code + writing setting tested) | 201.7 | 142.5 |
 | [Basalt-Ampere](https://github.com/dunkman/Basalt-Ampere) v0.10.0-ampere.2, NVFP4 pack, DFlash 2 (default) | **353.1** | **239.6** |
+
+The quantizations differ (NVFP4 experts vs Q4_K_M), and so does the context (32768 vs 16384). Each engine ran once, llama.cpp first.
 
 llama.cpp sweep (llama.cpp's own timings, release build):
 
@@ -65,12 +67,12 @@ llama.cpp sweep (llama.cpp's own timings, release build):
 | no drafter | 121.3 | 117.0 |
 | MTP Q8 head n=1 / 2 / 3 | 152.6 / 180.9 / 191.4 | 134.4 / 142.6 / 135.4 |
 | MTP Q8 head n=4 / 5 / 6 | 205.4 / 195.7 / 207.0 | 124.3 / 114.7 / 110.2 |
-| MTP Q4_0 head n=3 | 204.2 | 143.1 |
+| MTP Q4_0 head n=3 | 204.2 | 143.0 |
 | MTP Q8 n=3, default thread pools (vs 1) | 193.2 (191.4) | 136.1 (135.4) |
 
-The thread-pool saving from the laptop (about 9%) does not appear on this desktop. The first `base` run (104.0 / 101.9) ran right after a cold start and is left out; `base_end` is used.
+The thread-pool saving from the laptop (about 9%) does not appear on this desktop. No-drafter row: `base_end`. The first release `base` (104.0 / 101.9) ran right after a cold start.
 
-PR #31156, ported to b13678 (`patches/pr31156_port_b13678.diff`; arenas off while the MoE cache is on), against the same commit built with the same flags. Single pass, MTP Q8 head:
+PR #31156, ported to b13678 (`patches/pr31156_port_b13678.diff`; arenas off while the MoE cache is on), against the same commit built with the same flags. Single pass, not counterbalanced: the clean build ran first, then the PR build. MTP Q8 head, p-min 0:
 
 | n_max | clean code / writing | PR code / writing | change |
 |---|---|---|---|
@@ -79,9 +81,9 @@ PR #31156, ported to b13678 (`patches/pr31156_port_b13678.diff`; arenas off whil
 | 3 | 188.5 / 130.0 | 195.4 / 136.9 | +3.7% / +5.3% |
 | 4 | 200.1 / 121.8 | 202.7 / 123.7 | +1.3% / +1.6% |
 
-Draft and accept counts match between builds. On CUDA the gain is 1-7%, against 16-22% on the Vulkan iGPU.
+**No measurable gain.** Graph reuse is almost the same in both builds (server logs, "graphs reused": 2401 vs 2412 at n=3, 2840 vs 2851 at n=2, 6843 vs 6855 without a drafter). So at fixed n, b13678 on CUDA already reuses its graphs. The differences above are within run-to-run noise: the PR build's own start/end no-drafter runs differ by 3.7% (122.2 vs 117.8), and with `base_end` the no-drafter change is -1.9% / -0.7%. The unpatched release gets the same writing numbers (142.6 / 135.4 at n=2 / 3). Draft and accept counts match between builds. The comparable Strix result is the fixed-n=3 control (+4%), not the p-min 0.9 gain (16-22%).
 
-Basalt's own `basalt-bench` (its fixtures, not SPEED-Bench): DFlash 2 conv 258 / struct 468 / prose 201 tok/s, prefill 16K 7,054 tok/s; MTP drafter 254 / 438 / 207; no drafter 142 / 141 / 142.
+Basalt's own `basalt-bench` (its fixtures, not SPEED-Bench): DFlash 2 conv 258 / struct 468 / prose 201 tok/s, prefill 16K 7,054 tok/s; MTP drafter 254 / 438 / 207; no drafter 142 / 141 / 142. Community preset: 377.8, token-weighted, so mostly the struct fixture (unweighted mean 310). Prefill 7,142 at 16K and 6,964 at 64K.
 Not measured: output quality of the NVFP4 pack against Q4_K_M.
 
 ## What is ours and what is not

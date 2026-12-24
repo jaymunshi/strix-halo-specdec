@@ -2,7 +2,7 @@
 
 Desktop: RTX 3090 24 GB (350 W), i9-13900KF, 32 GB DDR5-4800, Windows 11, NVIDIA driver 621.01 (CUDA 13.5).
 Model: Qwen4-35B-A3B. llama.cpp uses the ggml-org Q4_K_M (3 shards) with the ggml-org MTP heads. Basalt-Ampere uses the official NVFP4 `.basalt` pack.
-Same method as the Strix Halo runs: 16 SPEED-Bench prompts (8 code, 8 writing), 512 tokens, temperature 0, one slot, thinking off, median tok/s.
+Same method as the Strix Halo runs: 16 SPEED-Bench prompts (8 code, 8 writing), up to 512 tokens, temperature 0, one slot, thinking off, median tok/s.
 
 | Folder | What | Script |
 |---|---|---|
@@ -12,6 +12,6 @@ Same method as the Strix Halo runs: 16 SPEED-Bench prompts (8 code, 8 writing), 
 | `basalt/` | `basalt-bench -t conv,struct,prose -p 16384 --seed 1 -- --kv int8 --ple-io direct --max-context 32768`, and with `--drafter mtp` and `--spec 0` | Basalt-Ampere v0.10.0-ampere.2 prebuilt |
 
 `sweep/*.json` take speeds and draft counts from llama.cpp's own timings. `same_prompts/*.json` hold per-prompt token counts, decode tok/s and a SHA-256 of each reply.
-For a cross-check, llama.cpp + MTP Q4 n=3 measured 204.2 / 143.1 from its own timings and 201.7 / 142.5 through `xbench.py`.
+For a cross-check, llama.cpp + MTP Q4 n=3 measured 204.2 / 143.0 from its own timings and 201.7 / 142.5 through `xbench.py`.
 
 Windows note: WDDM charges GPU allocations to commit (RAM + page file). With the default system-managed page file (about 1.6 GB, commit limit 33 GB) Basalt stopped while loading, with "RAM ran out loading", and the llama.cpp MTP runs reached 39/39 GB. A fixed 32 GB page file (commit limit 63.7 GB) fixed both.
