@@ -1,0 +1,121 @@
+{
+ "name": "llama_release_mtp_q4_n3",
+ "summary": {
+  "coding": 201.7,
+  "writing": 142.5
+ },
+ "rows": [
+  {
+   "tokens": 317,
+   "decode_tps": 211.93602214866348,
+   "sha256": "52eb1fcbfb9ef4e216baa7cc0149463d8e6f80f58d46b62eab9c0fb75aef2f9c",
+   "cat": "coding",
+   "i": 0
+  },
+  {
+   "tokens": 512,
+   "decode_tps": 212.95413772181584,
+   "sha256": "aeb957bf7a162ee93e9aea5465a1e54c85975af0b8204b786876c639d7115560",
+   "cat": "coding",
+   "i": 1
+  },
+  {
+   "tokens": 512,
+   "decode_tps": 199.34698453161127,
+   "sha256": "7c5a8b93229ed7b7feb7823d8fb263a0c916302330b625d58fa55bd8d19872df",
+   "cat": "coding",
+   "i": 2
+  },
+  {
+   "tokens": 487,
+   "decode_tps": 214.08734367161523,
+   "sha256": "ee5976662524ea99eee0bce2b837c2b906e2aff5d9af407f92b1c05cf8f3618a",
+   "cat": "coding",
+   "i": 3
+  },
+  {
+   "tokens": 239,
+   "decode_tps": 183.67603190622992,
+   "sha256": "b22e448cc5843fdd83498844c9330e992beb6da213e54e3f15d7f4cd659185a5",
+   "cat": "coding",
+   "i": 4
+  },
+  {
+   "tokens": 512,
+   "decode_tps": 182.14481760566642,
+   "sha256": "b514563ba8dbefbb54b06611e5c4a3b370e1bb4d2d9893169a589ead292216db",
+   "cat": "coding",
+   "i": 5
+  },
+  {
+   "tokens": 385,
+   "decode_tps": 204.10197125830783,
+   "sha256": "077cc388be646d207931ac7391fdba3158845da91a6c7cc92e3936eef1a82de0",
+   "cat": "coding",
+   "i": 6
+  },
+  {
+   "tokens": 451,
+   "decode_tps": 195.1578475702639,
+   "sha256": "b1d546baa9ffee70615f3f7a960facf24331f30abee752e2712b18310556fda3",
+   "cat": "coding",
+   "i": 7
+  },
+  {
+   "tokens": 512,
+   "decode_tps": 214.347049181525,
+   "sha256": "5a43ab2acff82a4ada2705326282cd5db655190a6c436f0566d628a5c9da7b2f",
+   "cat": "writing",
+   "i": 0
+  },
+  {
+   "tokens": 102,
+   "decode_tps": 128.13739983084318,
+   "sha256": "780eb8c2d2cedf56e8550b3bf0cd845b76039cd8a178124718174d985d8cbb93",
+   "cat": "writing",
+   "i": 1
+  },
+  {
+   "tokens": 512,
+   "decode_tps": 108.00855765963466,
+   "sha256": "8a8409baefc679ec148ed351bb42aea5bb654ed4671f6960162b9d0f54f440fe",
+   "cat": "writing",
+   "i": 2
+  },
+  {
+   "tokens": 512,
+   "decode_tps": 155.10853605982743,
+   "sha256": "73e064dfa548e4d9607895356db8e61500a2c6f341e2729edfd466be378a187e",
+   "cat": "writing",
+   "i": 3
+  },
+  {
+   "tokens": 512,
+   "decode_tps": 139.6428166300432,
+   "sha256": "c71a28c39b33dcdd06bf32b69e8fe6ffb5ae9cb0d807529b071c8ec6633b8007",
+   "cat": "writing",
+   "i": 4
+  },
+  {
+   "tokens": 512,
+   "decode_tps": 149.2660564635233,
+   "sha256": "42b99e3fb8aa2289a3691666e4352fdc6bcd32620549c5b2377781fb694a5cbb",
+   "cat": "writing",
+   "i": 5
+  },
+  {
+   "tokens": 512,
+   "decode_tps": 145.42955464946195,
+   "sha256": "b8bd88bf6bb4f7e5f754c502a34102d28f8338716338879ee0b1d3a1d236ef3a",
+   "cat": "writing",
+   "i": 6
+  },
+  {
+   "tokens": 512,
+   "decode_tps": 134.9670348960043,
+   "sha256": "86282849bcee5eeb7734b71c2dcadb7b2b64421c4c21f36ac6708de03c226780",
+   "cat": "writing",
+   "i": 7
+  }
+ ]
+}
