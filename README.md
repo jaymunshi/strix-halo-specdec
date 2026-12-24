@@ -1,6 +1,7 @@
 # strix-halo-specdec
 
 Speculative decoding with llama.cpp (Vulkan) on an AMD Strix Halo laptop iGPU: the measurements, the scripts and the patches behind two comments on llama.cpp pull requests.
+Also, since 2026-12-24: the same benchmark on a desktop RTX 3090 (CUDA), with llama.cpp against Basalt-Ampere. See [RTX 3090 (CUDA)](#rtx-3090-cuda) below.
 
 - PR #29679 (MMVQ rows per workgroup on RDNA3): https://github.com/ggml-org/llama.cpp/pull/29679#issuecomment-7701566666
 - PR #31156 (graph arenas per topology, by am17an): https://github.com/ggml-org/llama.cpp/pull/31156#issuecomment-7701461620
@@ -46,6 +47,45 @@ These pass rates are a baseline for the A/B only, not comparable to the leaderbo
 
 Every number above has a file in `results/`.
 
+## RTX 3090 (CUDA)
+
+Desktop RTX 3090 24 GB, i9-13900KF, 32 GB RAM, Windows 11, Qwen4-35B-A3B, same 16 prompts and settings as above (output capped at 512 tokens; replies run 102-512 tokens and differ between engines). One pass per config. Details and files: [`results/rtx3090_cuda/`](results/rtx3090_cuda/README.md).
+
+Same prompts through both engines' servers, timed by one script (`bench/xbench.py`):
+
+| Engine | Code tok/s | Writing tok/s |
+|---|---:|---:|
+| llama.cpp b13678 release, Q4_K_M + MTP Q4_0 head n=3 (best combined code + writing setting tested) | 201.7 | 142.5 |
+| [Basalt-Ampere](https://github.com/dunkman/Basalt-Ampere) v0.10.0-ampere.2, NVFP4 pack, DFlash 2 (default) | **353.1** | **239.6** |
+
+The quantizations differ (NVFP4 experts vs Q4_K_M), and so does the context (32768 vs 16384). Each engine ran once, llama.cpp first.
+
+llama.cpp sweep (llama.cpp's own timings, release build):
+
+| Setup | Code | Writing |
+|---|---:|---:|
+| no drafter | 121.3 | 117.0 |
+| MTP Q8 head n=1 / 2 / 3 | 152.6 / 180.9 / 191.4 | 134.4 / 142.6 / 135.4 |
+| MTP Q8 head n=4 / 5 / 6 | 205.4 / 195.7 / 207.0 | 124.3 / 114.7 / 110.2 |
+| MTP Q4_0 head n=3 | 204.2 | 143.0 |
+| MTP Q8 n=3, default thread pools (vs 1) | 193.2 (191.4) | 136.1 (135.4) |
+
+The thread-pool saving from the laptop (about 9%) does not appear on this desktop. No-drafter row: `base_end`. The first release `base` (104.0 / 101.9) ran right after a cold start.
+
+PR #31156, ported to b13678 (`patches/pr31156_port_b13678.diff`; arenas off while the MoE cache is on), against the same commit built with the same flags. Single pass, not counterbalanced: the clean build ran first, then the PR build. MTP Q8 head, p-min 0:
+
+| n_max | clean code / writing | PR code / writing | change |
+|---|---|---|---|
+| no drafter | 120.7 / 116.6 | 122.2 / 117.2 | +1.2% / +0.5% |
+| 2 | 181.9 / 134.5 | 187.7 / 143.7 | +3.2% / +6.8% |
+| 3 | 188.5 / 130.0 | 195.4 / 136.9 | +3.7% / +5.3% |
+| 4 | 200.1 / 121.8 | 202.7 / 123.7 | +1.3% / +1.6% |
+
+**No measurable gain.** Graph reuse is almost the same in both builds (server logs, "graphs reused": 2401 vs 2412 at n=3, 2840 vs 2851 at n=2, 6843 vs 6855 without a drafter). So at fixed n, b13678 on CUDA already reuses its graphs. The differences above are within run-to-run noise: the PR build's own start/end no-drafter runs differ by 3.7% (122.2 vs 117.8), and with `base_end` the no-drafter change is -1.9% / -0.7%. The unpatched release gets the same writing numbers (142.6 / 135.4 at n=2 / 3). Draft and accept counts match between builds. The comparable Strix result is the fixed-n=3 control (+4%), not the p-min 0.9 gain (16-22%).
+
+Basalt's own `basalt-bench` (its fixtures, not SPEED-Bench): DFlash 2 conv 258 / struct 468 / prose 201 tok/s, prefill 16K 7,054 tok/s; MTP drafter 254 / 438 / 207; no drafter 142 / 141 / 142. Community preset: 377.8, token-weighted, so mostly the struct fixture (unweighted mean 310). Prefill 7,142 at 16K and 6,964 at 64K.
+Not measured: output quality of the NVFP4 pack against Q4_K_M.
+
 ## What is ours and what is not
 
 | Item | Whose |
@@ -53,6 +93,8 @@ Every number above has a file in `results/`.
 | Rows-per-column table for the 4-row MMVQ rule on gfx1151 + AMD proprietary driver | Ours (measurement and table). Builds on PR #29679 by Makdok (keeps the 4-row rule only at 8 columns, measured on an RX 7900 XTX) and PR #27909 by SimonTeixidor (added the 4-row rule, tuned on a Strix Halo machine) |
 | Default-sized draft, batch and HTTP thread pools cost ~9% on this laptop | Ours (measurement only; not checked on other machines) |
 | Graph arenas per topology (PR #31156) | **Not ours.** By am17an. Our port to b13171 is a local test to run the MoE, not a proposal |
+| Port of PR #31156 to b13678 (`patches/pr31156_port_b13678.diff`) | **Not ours** (am17an's PR); ours is the merge with b13678's MoE cache, for local testing |
+| Basalt-Ampere | **Not ours.** dunkman's Ampere fork of KurrynDev13's Basalt-Ada, of jesdga95's Basalt. We only benchmarked the prebuilt release |
 | p-min early stop | llama.cpp's own `--spec-draft-p-min`. We measured why it lost here (graph rebuilds) |
 
 ## Open questions
